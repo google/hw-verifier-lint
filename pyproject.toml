@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hw-verifier-lint"
+version = "0.1.0"
+description = "AST and call-graph reachability soundness linter and automated harness patcher for hardware LLM benchmarks."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hw-verifier-lint = "hw_verifier_lint.linter:main"
+cvdp-patch = "hw_verifier_lint.cvdp_patcher:main"
+
+[tool.setuptools.packages.find]
+include = ["hw_verifier_lint*"]
